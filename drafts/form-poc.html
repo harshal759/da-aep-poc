@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create account AEP POC</title>
+<!-- Adobe Experience Platform Launch. The script URL comes from the "launch" key of the placeholders sheet. -->
+<script>
+  (function loadLaunch() {
+    // Fallback so the POC works before the placeholders sheet has a "launch" row.
+    const FALLBACK_LAUNCH_URL = 'https://assets.adobedtm.com/59610d662d36/82eac5077dd7/launch-0a81dcb5aa51-development.min.js';
+    const load = (src) => {
+      if (!src || document.querySelector(`head > script[src="${src}"]`)) return;
+      const script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      script.onload = () => {
+        window._launchReady = true;
+        document.dispatchEvent(new CustomEvent('launchReady'));
+      };
+      document.head.appendChild(script);
+    };
+    fetch('/placeholders.json', { credentials: 'same-origin' })
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
+      .then((json) => {
+        const row = (json.data || []).find((r) => String(r.Key || '').toLowerCase() === 'launch');
+        load((row && row.Text) || FALLBACK_LAUNCH_URL);
+      })
+      .catch(() => load(FALLBACK_LAUNCH_URL));
+  }());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script src="/scripts/aem.js" type="module"></script>
+<script src="/scripts/scripts.js" type="module"></script>
+<link rel="stylesheet" href="/styles/styles.css"/>
+
+</head>
+<body>
+  <header></header>
+  <main>
+    <div>
+      <h1>Create account (AEM Forms on DA, AEP POC)</h1>
+      <div class="form">
+        <div>
+          <div>
+            <a href="https://publish-p35437-e2207568.adobeaemcloud.com/content/forms/af/create-account-aep-poc/jcr:content/root/section/form.model.json">create-account-aep-poc</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer></footer>
+</body>
+</html>

@@ -13,6 +13,8 @@ import {
   getMetadata,
 } from './aem.js';
 import { picture, source, img } from './dom-helpers.js';
+import './datalayer.js';
+import { initializeCustomEvents } from './custom-events.js';
 
 import {
   getLanguage,
@@ -400,6 +402,7 @@ async function loadPage() {
   await loadEager(document);
   await loadLazy(document);
   loadDelayed();
+  initializeCustomEvents();
 }
 
 loadPage();
